@@ -18,6 +18,8 @@ inputs:
     description: 'Regex match GitHub checks that should be watched'
   ignore_pattern:
     description: 'Regex match GitHub checks that should be ignored'
+  wait_until_present_pattern:
+    description: 'Regex match GitHub checks, one of which must be present before continuing'
   ignore:
     description: 'GitHub checks that should be ignored (default ignores the current job)'
 runs:
