@@ -19,6 +19,8 @@ async function run(): Promise<void> {
 
     const matchPattern = core.getInput('match_pattern') || undefined
     const ignorePattern = core.getInput('ignore_pattern') || undefined
+    const waitUntilPresentPattern =
+      core.getInput('wait_until_present_pattern') || undefined
 
     const delaySeconds = parseInt(core.getInput('delay') || '0')
     await wait(delaySeconds * 1000)
@@ -32,6 +34,7 @@ async function run(): Promise<void> {
 
       matchPattern,
       ignorePattern,
+      waitUntilPresentPattern,
 
       // optional
       intervalSeconds: parseInt(core.getInput('interval') || '10'),

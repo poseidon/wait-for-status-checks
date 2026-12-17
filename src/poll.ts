@@ -18,6 +18,7 @@ export interface Config {
 
   matchPattern?: string
   ignorePattern?: string
+  waitUntilPresentPattern?: string
 }
 
 export async function poll(config: Config): Promise<void> {
@@ -30,7 +31,8 @@ export async function poll(config: Config): Promise<void> {
     timeoutSeconds,
     ignoreChecks,
     matchPattern,
-    ignorePattern
+    ignorePattern,
+    waitUntilPresentPattern
   } = config
   let elapsedSeconds = 0
 
@@ -45,8 +47,13 @@ export async function poll(config: Config): Promise<void> {
   if (ignorePattern) {
     core.info(`ignore pattern: ${ignorePattern}`)
   }
+  if (waitUntilPresentPattern) {
+    core.info(`wait until present pattern: ${waitUntilPresentPattern}`)
+  }
 
   while (elapsedSeconds < timeoutSeconds) {
+    elapsedSeconds += intervalSeconds
+
     try {
       // List GitHub Check Runs
       // https://docs.github.com/en/rest/checks/runs?apiVersion=2022-11-28#list-check-runs-for-a-git-reference
@@ -92,6 +99,24 @@ export async function poll(config: Config): Promise<void> {
         core.debug(`Filtering check runs by match pattern: ${matchPattern}`)
         const pattern = new RegExp(matchPattern)
         check_runs = check_runs.filter(run => pattern.test(run.name))
+      }
+
+      if (waitUntilPresentPattern) {
+        core.debug(
+          `Filtering check runs by wait-until-present pattern: ${waitUntilPresentPattern}`
+        )
+        const pattern = new RegExp(waitUntilPresentPattern)
+
+        for (const run of check_runs) {
+          core.debug(
+            `Candidate run: ${run.name}. Matches? ${pattern.test(run.name)}`
+          )
+        }
+
+        if (check_runs.every(run => !pattern.test(run.name))) {
+          core.info(`No wait-until-present checks found. Waiting.`)
+          continue
+        }
       }
 
       // filter by ignore pattern
@@ -147,7 +172,6 @@ export async function poll(config: Config): Promise<void> {
 
     core.info(`Retry in ${intervalSeconds}`)
     core.info('')
-    elapsedSeconds += intervalSeconds
     await wait(intervalSeconds * 1000)
   }
 
