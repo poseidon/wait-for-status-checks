@@ -56,15 +56,16 @@ The action knows to exclude its own check run (i.e. the GitHub Actions job that 
 
 ### Inputs
 
-| Input            | Example                     | Default | Description                                                      |
-|------------------|-----------------------------|---------|------------------------------------------------------------------|
-| token            | ${{ secrets.GITHUB_TOKEN }} |         | GitHub token with `checks: read`                                 |
-| interval         | 10s                         | 10s     | Interval in seconds to poll GitHub Check runs                    |
-| timeout          | 300s                        | 3600s   | Timeout in seconds to poll GitHub Check runs                     |
-| delay            | 5s                          | 0s      | Period in seconds to wait before first poll of GitHub Check Runs |
-| match_pattern    | prod.*                      |         | Regex match GitHub checks that should be watched                 |
-| ignore_pattern   | lint.*                      |         | Regex match GitHub checks that should be ignored                 |
-| ignore           | foo,bar                     |         | GitHub checks that should be ignored                             |
+| Input                                | Example                     | Default | Description                                                          |
+|--------------------------------------|-----------------------------|---------|----------------------------------------------------------------------|
+| token                                | ${{ secrets.GITHUB_TOKEN }} |         | GitHub token with `checks: read`                                     |
+| interval                             | 10s                         | 10s     | Interval in seconds to poll GitHub Check runs                        |
+| timeout                              | 300s                        | 3600s   | Timeout in seconds to poll GitHub Check runs                         |
+| delay                                | 5s                          | 0s      | Period in seconds to wait before first poll of GitHub Check Runs     |
+| match_pattern                        | prod.*                      |         | Regex match GitHub checks that should be watched                     |
+| ignore_pattern                       | lint.*                      |         | Regex match GitHub checks that should be ignored                     |
+| ignore                               | foo,bar                     |         | GitHub checks that should be ignored                                 |
+| wait_until_present_pattern           | prod.*                      |         | Regex match that must have at least one match before watching checks |
 
 ## Alternatives
 

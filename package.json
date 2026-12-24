@@ -44,5 +44,9 @@
     "prettier": "^3.5.1",
     "ts-jest": "^29.1.2",
     "typescript": "^6.0.3"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true,
+    "unrs-resolver@1.12.2": true
   }
 }
